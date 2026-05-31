@@ -9,18 +9,18 @@ include <../joint_points.scad>
 module battery_box() {
     difference() {
         union() {
-            translate([0,5,15.3])
-            cube([42,110, 29], center=true);
-            translate([4.5,-53,15.3])
+            translate([0,-5,15.3])
+            cube([42,90, 29], center=true);
+            translate([4.5,-56,15.3])
             cube([51,20, 29], center=true);
             translate([-24,-64,15])
             cube([12,12,30], center=true);   
         }
-        translate([0,5,15])
-        cube([36,101, 30], center=true);
-        translate([0,-5,16])
-        cube([36,101, 28], center=true);
-        translate([4.5,-58,16])
+        translate([0,-5,15])
+        cube([36,80, 30], center=true);
+        translate([0,-15,16])
+        cube([36,80, 28], center=true);
+        translate([4.5,-60,16])
         cube([45,24, 28], center=true);
         
         translate([-24,-57.5,23.5])
@@ -34,7 +34,7 @@ module battery_box() {
         translate([-24,-57.5,16])
         cube([5,30,10.5], center=true);
     
-        translate([30,-55,0])
+        translate([30,-57,0])
         rotate([0,0,-90])
         translate([-138,-135, 5]) // To put it at 0,0
         hull(){
@@ -86,3 +86,5 @@ module base_2() {
     rotate([0,0,-90])
     battery_box();
 }
+
+base_2();

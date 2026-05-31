@@ -20,10 +20,10 @@ module base() {
     translate([0,0,42])
     base_3();
     
-    //translate([0,0,47])
-    //rotate([0,0,0])
-    //color("green")
-    //import("../non-printable-components/raspberry_pi_3_b_plus.stl");
+    // translate([0,0,47])
+    // rotate([0,0,0])
+    // color("green")
+    // import("../../non-printable-components/raspberry_pi_3_b_plus.stl");
 }
 
 base();
