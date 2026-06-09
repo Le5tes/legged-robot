@@ -1,4 +1,5 @@
 use <../modules/barrel_joint.scad>
+use <../utils/support_grid.scad>
 
 $fs=0.5;
 
@@ -26,7 +27,7 @@ module tib_1_main(length=150, inverse = false) {
                 translate([24,0,0])
                 cube([6,49,24],center=true);
                 
-                translate([length,0,-5])
+                translate([length,0,-6])
                 sphere(6);
             
             }
@@ -49,4 +50,22 @@ module tib_1(){
     tib_1_main(inverse=true);
 }
 
-tib_1_main();
+module tib_1_1_with_supports() {
+    rotate([-90,0,0])
+    tib_1_main();
+
+    supports(2,45){
+        rotate([-90,0,0])
+        tib_1_main();
+    }
+}
+
+module tib_1_2_with_supports() {
+    rotate([90,0,0])
+    tib_1_main(inverse=true);
+
+    supports(2,45){
+        rotate([90,0,0])
+        tib_1_main(inverse=true);
+    }
+}
