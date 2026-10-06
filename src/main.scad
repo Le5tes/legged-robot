@@ -15,6 +15,8 @@ use <assemblies/cover/cover.scad>
 use <assemblies/eye/eye.scad>
 use <assemblies/base/base.scad>
 
+use <simplified/body.scad>
+
 use <modules/half_view.scad>
 
 include <assemblies/base/joint_points.scad>
