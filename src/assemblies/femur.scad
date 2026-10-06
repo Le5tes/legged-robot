@@ -1,5 +1,6 @@
 use <../modules/barrel_joint.scad>
 use <../non-printable-components/servo.scad>
+use <../utils/support_grid.scad>
 
 $fs=0.5;
 
@@ -106,6 +107,15 @@ module fem_1(length=150) {
     translate([0,0,21.5])
     rotate([180,0,0])
     fem_1_attachment();
+}
+
+module fem_1_main_with_supports() {
+    translate([-80,0,1])
+    fem_1_main();
+    
+    supports(2,90)
+    translate([-80,0,1])
+    fem_1_main();
 }
 
 

@@ -54,9 +54,19 @@ module tib_1_1_with_supports() {
     rotate([-90,0,0])
     tib_1_main();
 
-    supports(2,45){
+    supports(2,45,-0.5){
         rotate([-90,0,0])
         tib_1_main();
+    }
+    
+    supports(2,-45) 
+    intersection()
+     {
+        rotate([-90,0,0])
+        tib_1_main();
+        translate([-20,-20,20])
+        rotate([0,0,45])
+        cube([35,35,50], center=true);
     }
 }
 
@@ -64,8 +74,22 @@ module tib_1_2_with_supports() {
     rotate([90,0,0])
     tib_1_main(inverse=true);
 
-    supports(2,45){
+    supports(2,45,-0.5){
         rotate([90,0,0])
         tib_1_main(inverse=true);
     }
+    
+    
+    supports(2,-45) 
+    intersection()
+     {
+        rotate([90,0,0])
+        tib_1_main(inverse=true);
+        translate([-20,-20,20])
+        rotate([0,0,45])
+        cube([35,35,50], center=true);
+    }
 }
+
+
+tib_1();

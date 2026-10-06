@@ -49,13 +49,13 @@ module supports (step=4, rotation=0, offset=0) {
             minkowski(){
                 children();
                 translate([0,0,-300])
-                cylinder(h=300,r=0.01);
+                cylinder(h=300,r=0.2);
             }
             translate([0,0,-250])
             cube([500,500,500], center=true);
             minkowski(){
                 children();
-                cube([0.1,0.1,0.1], center=true);
+                cube([0.5,0.5,0.1], center=true);
             }
         }
     }
