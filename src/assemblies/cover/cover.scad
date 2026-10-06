@@ -1,16 +1,6 @@
+use <../../utils/rounded_square_corners.scad>
+
 $fs=0.5;
-module rounded_square_corners(x,y,r){
-    x_offset = x/2-r;
-    y_offset = y/2-r;
-    translate([x_offset,y_offset,0])
-    cylinder(r=r,h=0.2);
-    translate([-x_offset,y_offset,0])
-    cylinder(r=r,h=0.2);
-    translate([x_offset,-y_offset,0])
-    cylinder(r=r,h=0.2);
-    translate([-x_offset,-y_offset,0])
-    cylinder(r=r,h=0.2);
-}
 
 module cover() {
     difference() {
