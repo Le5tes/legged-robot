@@ -79,7 +79,7 @@ module barrel_joint_split_24g(diameter, bearing_size, inverse=false) {
             cube([30, diameter, 40], center=true);
         }
         // bearings
-        translate([0,0,-1])
+        translate([0,0,-2])
         cylinder(d=bearing_size,h=6);
         translate([0,0,36])
         cylinder(d=bearing_size,h=6);
@@ -92,10 +92,14 @@ module barrel_joint_split_24g(diameter, bearing_size, inverse=false) {
         hull() {
             translate([0,0,6])
             cylinder(r=8.3,h=30.01);
-            translate([-21,0,21.05])
+            translate([-12,0,21.05])
             cube([20,16.6,30.01], center=true);
             
         }
+        
+        translate([-21,0,21.05])
+        cube([20,16.6,24.01], center=true);
+        
         //slot
         translate([0,0,29.1])
         cube([diameter, 16, 2.6], center=true);
@@ -113,8 +117,8 @@ module barrel_joint_split_24g(diameter, bearing_size, inverse=false) {
         cylinder(d=3,h=40);
         
         //for wires
-        translate([-10,0,11])
-        cube([42,5,11], center=true);
+        translate([-10,0,10.5])
+        cube([42,5,12], center=true);
     }
 }
 
@@ -133,7 +137,7 @@ module barrel_joint_attachment(diameter, width) {
                 roundedBox(size=[diameter,diameter,4],radius=1, sidesonly=true);
                 cylinder(d=diameter, h=4);
             }
-            cylinder(h=10,r=5);
+            cylinder(h=8,r=5.9);
         }
             //+ve x side
         translate([width/2,0,0])
@@ -145,7 +149,7 @@ module barrel_joint_attachment(diameter, width) {
                     roundedBox(size=[diameter,diameter,4],radius=1, sidesonly=true);
                     cylinder(d = diameter, h=4);
                 }
-                cylinder(h=10,r=5);
+                cylinder(h=8,r=5.9);
             }
             
             //for servo horn
@@ -159,11 +163,11 @@ module barrel_joint_attachment(diameter, width) {
     }
 }
 
-//barrel_joint_split_24g(24,19);
+barrel_joint_split_24g(24,19);
 //translate([-7.6,0,20.6])
 //24g_motor_with_horn();
 //barrel_joint(22,19);
 //translate([-5.5, 0,17])
 //9g_motor();
 
-barrel_joint_attachment(22,49);
+//barrel_joint_attachment(22,49);

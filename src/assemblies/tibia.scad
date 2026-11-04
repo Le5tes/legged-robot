@@ -9,7 +9,7 @@ module bolt_hole(width) {
             cylinder(r=3,h=50);
             translate([0,0,-width/2+2])
             rotate([180,0,0])
-            cylinder(r=3,h=50);
+            cylinder(r=3,h=50,$fn=6);
         
             translate([0,0,-25])
             cylinder(r=1.5,h=50);
@@ -79,7 +79,6 @@ module tib_1_2_with_supports() {
         tib_1_main(inverse=true);
     }
     
-    
     supports(2,-45) 
     intersection()
      {
@@ -90,6 +89,5 @@ module tib_1_2_with_supports() {
         cube([35,35,50], center=true);
     }
 }
-
 
 tib_1();

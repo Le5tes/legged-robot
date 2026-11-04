@@ -44,6 +44,15 @@ module 24g_motor(){
             
             color("black")
             hull() {
+                translate([0.5,0,8.55])
+                cube([37,0.8,2.5], center=true);
+                
+                translate([0,0,11.55])
+                cube([31.4,0.8,2.5], center=true);
+            }
+            
+            color("black")
+            hull() {
 			 translate([7.6,0,0]) cylinder(r=8.2, h=15.3, $fn=20);
                 translate([3.5,0,7.65])
                 cube([8.2,16.4,15.3], center=true);
@@ -61,6 +70,7 @@ module 24g_motor(){
 		}	
 	}
     
+    // wires
     translate([15.7,1.2,-5.2])
     rotate([0,90,0])
     cylinder(r=0.6,h=3,$fn=20);

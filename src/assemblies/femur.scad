@@ -33,7 +33,7 @@ module fem_1_main(length=150) {
 
             translate([length,20,11])
             rotate([90,0,0])
-            barrel_joint_split_24g(24,19);
+            barrel_joint_split_24g(24,18.2);
             difference() {
                 translate([(length-60)/2 + 30,0,11])
                 cube([length-60,40,24], center=true);
@@ -95,7 +95,7 @@ module fem_1_attachment() {
 module fem_1(length=150) {
     translate([length,20,11])
     rotate([90,0,0])
-    barrel_joint_split_24g(24,19,true);
+    barrel_joint_split_24g(24,18.2,true);
     
     
     translate([length - 7.6,-0.6,11])
@@ -118,7 +118,25 @@ module fem_1_main_with_supports() {
     fem_1_main();
 }
 
+module fem1_barrel_with_supports(){
+    translate([0,0,12])
+    rotate([-90,0,0])
+    barrel_joint_split_24g(24,18.2,true);
+    
+    supports(2,90)
+    translate([0,0,12])
+    rotate([-90,0,0])
+    barrel_joint_split_24g(24,18.2,true);
+    
+    difference(){
+        translate([10,30.5,6])
+        cube([4,0.2,12], center=true);
+        hull()
+        translate([0,0,12])
+        rotate([-90,0,0])
+        barrel_joint_split_24g(24,18.2,true);
+    }
+}
 
-//fem_1_main();
 //fem_1_attachment();
 fem_1();

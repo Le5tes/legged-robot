@@ -8,4 +8,12 @@ module circular_bearing(diameter, internal_diameter, length) {
     }
 }
 
-circular_bearing(19,10,5);
+module bearing_6701(){
+    circular_bearing(18,12,4);
+}
+
+module bearing_6800(){
+    circular_bearing(19,10,5);
+}
+
+bearing_6701();

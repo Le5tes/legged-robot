@@ -44,11 +44,10 @@ module rotational_joint() {
 
 
 module hip_attachment(inversion) {
-    circular_bearing(19,10,5);
+    bearing_6701();
     translate([-7.6,0,27.75])
     rotate([180,0,0])
     24g_motor_with_horn(-45 * inversion);
-
 }
 
 
@@ -60,6 +59,13 @@ module leg_2_joint(inverse = false) {
         servo_connection_rod();
         translate([0,0,-14])
         fem_1();
+        
+        translate([150,20,-3])
+        rotate([90,0,0])
+        bearing_6701();
+        translate([150,-20,-3])
+        rotate([-90,0,0])
+        bearing_6701();
         
         translate([150,0,-3])
         rotate([0,45,0])
