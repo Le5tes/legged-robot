@@ -48,8 +48,13 @@ module eye(pitch = 0, yaw = 0) {
         in_eye_joint(pitch);
         
         
-        rotate([0,-pitch,0])
-        eyeball(camera_mount_x,camera_mount_z);
+        rotate([0,-pitch,0]) {
+            color("#202020")
+            translate([12,12.6,13.7])
+            rotate([-90,0,-90])
+            import("../../non-printable-components/RPi cam Rev 1.3.STL");
+            eyeball(camera_mount_x,camera_mount_z);
+        }
     }
 }
 eye();
