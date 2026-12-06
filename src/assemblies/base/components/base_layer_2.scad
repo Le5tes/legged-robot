@@ -67,6 +67,23 @@ module wire_slit_cutout() {
     cylinder(r=5,h=10);
 }
 
+module eye_servo_mount() {
+    difference(){
+        hull() {
+            translate([55,-20,0])
+            cylinder(d1=20, d2=14,h=18.5);
+            translate([55,20,0])
+            cylinder(d1=20, d2=14,h=18.5);
+
+        }
+
+        translate([51.2,-5.5,0])
+        cube([20,23,40], center=true);
+        translate([51.2,-5.5,17.500])
+        cube([20,32,2.2], center=true);
+    }
+}
+
 module base_2() {
     difference(){
         union() {
@@ -77,6 +94,10 @@ module base_2() {
             cube([90,20,4], center=true);
             translate([0,-30,3.5])
             cube([90,20,4], center=true);
+
+            // mount for eye-servo
+            translate()
+            eye_servo_mount();
 
             // boxes to mount next level on
             translate([0,55,15])

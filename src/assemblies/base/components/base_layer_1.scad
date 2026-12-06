@@ -67,23 +67,6 @@ module base_1(){
         cylinder(h=20, d=80);
         
 
-        // Depressions for servos to sit in
-        translate(joint_point_LF)
-        translate([-7.6,0,13])
-        cube([42,16.6,10],center=true);
-        
-        translate(joint_point_RF)
-        translate([-7.6,0,13])
-        cube([42,16.6,10],center=true);
-        
-        translate(joint_point_LH)
-        translate([7.6,0,13])
-        cube([42,16.6,10],center=true);
-        
-        translate(joint_point_RH)
-        translate([7.6,0,13])
-        cube([42,16.6,10],center=true);
-
         // Screw holes
         translate([0,45,0])
         cylinder(d=3, h=10);
