@@ -40,8 +40,31 @@ module battery_box() {
         hull(){
             import("../../../non-printable-components/XT60male.stl"); 
         }
+
+        // screw hole
+        translate([0,-45,-5])
+        cylinder(d=3, h=10);
+        translate([0,-45,0])
+        cylinder(d=5.8, h=10);
     }
 
+}
+
+module wire_slit_cutout() {
+    difference(){
+        cylinder(r=20,h=10);
+        translate([0,0,-0.5])
+        cylinder(r=10,h=11);
+        translate([0,15,5.5])
+        cube(size=[60,30,11],center=true);
+        translate([15,0,5.5])
+        cube(size=[30,60,11],center=true);
+    }
+
+    translate([0,-15,0])
+    cylinder(r=5,h=10);
+    translate([-15,0,0])
+    cylinder(r=5,h=10);
 }
 
 module base_2() {
@@ -74,14 +97,35 @@ module base_2() {
         cube([31.5,16.6,20],center=true);
         
         //holes for wires
-        translate([50,50,-5])
-        cylinder(r=5,h=10);
-        translate([50,-50,-5])
-        cylinder(r=5,h=10);
-        translate([-50,50,-5])
-        cylinder(r=5,h=10);
-        translate([-50,-50,-5])
-        cylinder(r=5,h=10);
+        translate([40,40,-5])
+        rotate([0,0,180])
+        wire_slit_cutout();
+        translate([40,-40,-5])
+        rotate([0,0,90])
+        wire_slit_cutout();
+        translate([-40,40,-5])
+        rotate([0,0,-90])
+        wire_slit_cutout();
+        translate([-40,-40,-5])
+        wire_slit_cutout();
+
+        // screw holes
+        translate([0,45,0])
+        cylinder(d=5.8, h=10);
+        translate([0,45,-5])
+        cylinder(d=3, h=10);
+        translate([0,-45,0])
+        cylinder(d=5.8, h=10);
+        translate([0,-45,-5])
+        cylinder(d=3, h=10);
+        translate([45,0,0])
+        cylinder(d=5.8, h=10);
+        translate([45,0,-5])
+        cylinder(d=3, h=10);
+        translate([-45,0,0])
+        cylinder(d=5.8, h=10);
+        translate([-45,0,-5])
+        cylinder(d=3, h=10);
     }
     rotate([0,0,-90])
     battery_box();
