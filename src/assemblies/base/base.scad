@@ -26,15 +26,25 @@ module base() {
     // color("green")
     // import("../../non-printable-components/raspberry_pi_3_b_plus.stl");
 
+    // bolts between levels 1 and 2
     translate([45,0,-5.9])
-    m3_bolt(20,3);
+    m3_bolt(20,2.6);
     translate([-45,0,-5.9])
-    m3_bolt(20,3);
+    m3_bolt(20,2.6);
     translate([0,45,-5.9])
-    m3_bolt(20,3);
+    m3_bolt(20,2.6);
     translate([0,-45,-5.9])
-    m3_bolt(20,3);
+    m3_bolt(20,2.6);
 
+    // bolts between levels 2 and 3
+    translate([20,55,24.5])
+    m3_bolt(20,nut=false);
+    translate([20,-55,24.5])
+    m3_bolt(20,nut=false);
+    translate([-20,55,24.5])
+    m3_bolt(20,nut=false);
+    translate([-20,-55,24.5])
+    m3_bolt(20,nut=false);
 }
 
 base();

@@ -77,6 +77,13 @@ module base_2() {
             cube([90,20,4], center=true);
             translate([0,-30,3.5])
             cube([90,20,4], center=true);
+
+            // boxes to mount next level on
+            translate([0,55,15])
+            cube([60,10,30], center=true);
+
+            translate([0,-55,15])
+            cube([60,10,30], center=true);
         }
         
         //holes for servos
@@ -109,7 +116,7 @@ module base_2() {
         translate([-40,-40,-5])
         wire_slit_cutout();
 
-        // screw holes
+        // bolt holes - to lower layer
         translate([0,45,0])
         cylinder(d=5.8, h=10);
         translate([0,45,-5])
@@ -126,6 +133,16 @@ module base_2() {
         cylinder(d=5.8, h=10);
         translate([-45,0,-5])
         cylinder(d=3, h=10);
+
+        // bolt holes to upper layer
+        translate([20,55,12])
+        cylinder(d=3,h=30);
+        translate([-20,55,12])
+        cylinder(d=3,h=30);
+        translate([20,-55,12])
+        cylinder(d=3,h=30);
+        translate([-20,-55,12])
+        cylinder(d=3,h=30);
     }
     rotate([0,0,-90])
     battery_box();

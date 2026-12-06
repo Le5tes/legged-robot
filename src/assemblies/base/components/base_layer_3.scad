@@ -20,6 +20,16 @@ module base_3() {
             cylinder(r=9.6,h=6);
             translate([55,0,-3])
             cylinder(r=5.1,h=6);
+
+            // bolt holes
+            translate([20,55,-5])
+            cylinder(d=3,h=10);
+            translate([-20,55,-5])
+            cylinder(d=3,h=10);
+            translate([20,-55,-5])
+            cylinder(d=3,h=10);
+            translate([-20,-55,-5])
+            cylinder(d=3,h=10);
         }
     }
 }
