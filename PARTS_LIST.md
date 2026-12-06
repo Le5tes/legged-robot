@@ -10,3 +10,10 @@ This file will include the parts required, and the parts required to be printed.
 
 - Bearings:
   - 6701 12x18x4mm circular bearings (I got ones with rubber seals - 6701-2RS)
+
+- Bolts and nuts:
+  - M3 12mm x 8
+  - M3 20mm x 4
+  - M3 30mm x 8
+  - M3 25mm x 8
+  - M3 50mm x 8

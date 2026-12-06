@@ -14,12 +14,13 @@ module phillips_screw_thread(){
       }
 }
 
-module bolt(length, diameter, head_diameter, nut_diameter, nut_height, nut=true){
+module bolt(length, diameter, head_diameter, nut_diameter, nut_height, pass_through, nut=true){
   color("#E0E0E0"){
   //shaft
+  translate([0,0,-pass_through])
     cylinder(d=diameter,h=length-1, $fs = 0.5);
   //head
-    translate([0,0,length-1])
+    translate([0,0,length-1 - pass_through])
     difference(){
       cylinder(d=head_diameter,h=1, $fs = 0.5);
       phillips_screw_thread();
@@ -31,8 +32,8 @@ module bolt(length, diameter, head_diameter, nut_diameter, nut_height, nut=true)
   }
 }
 
-module m3_bolt(length, nut=true) {
-  bolt(length, 3,5.5,6,2.4,nut);
+module m3_bolt(length, pass_through=0, nut=true) {
+  bolt(length, 3,5.5,6,2.4,pass_through,nut);
 }
 
 m3_bolt(20);

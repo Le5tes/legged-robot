@@ -117,9 +117,9 @@ module fem_1(length=150) {
     
     //knee joint bolts
     translate([length-16,17.5,-3.4])
-    m3_bolt(27.4);
+    m3_bolt(30, 2.6);
     translate([length-16,-17.5,-3.4])
-    m3_bolt(27.4);
+    m3_bolt(30, 2.6);
     
 }
 

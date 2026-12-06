@@ -52,10 +52,10 @@ module tib_1(){
     
     translate([25,24,0])
     rotate([90,0,0])
-    m3_bolt(48);
+    m3_bolt(50,2);
     translate([150 - 40,12,-4])
     rotate([90,0,0])
-    m3_bolt(24);
+    m3_bolt(25,1);
 }
 
 module tib_1_1_with_supports() {
