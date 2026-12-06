@@ -1,5 +1,6 @@
 use <../modules/barrel_joint.scad>
 use <../non-printable-components/servo.scad>
+use <../non-printable-components/wires.scad>
 use <../utils/support_grid.scad>
 use <../non-printable-components/bolts.scad>
 
@@ -93,6 +94,59 @@ module fem_1_attachment() {
     
 }
 
+module wires (length){
+    translate([length + 9.1,5.6,11])
+    curved_wire(r=1,a=-90);
+    
+    translate([length + 10.1,5.6,11])
+    rotate([-90,180,0])
+    straight_wire(6);
+    
+    translate([length + 7.1,11.6,11])
+    curved_wire(r=3,a=90);
+    
+    translate([length +7.1,14.6,11])
+    rotate([-90,180,90])
+    straight_wire(30);
+    
+    translate([length +7.1 - 30,11.6,11])
+    rotate([0,0,90])
+    curved_wire(r=3,a=90);
+    
+    translate([length +7.1-33,11.6,11])
+    rotate([-90,180,180])
+    straight_wire(8.6);
+    
+    translate([length +7.1 - 36,3,11])
+    rotate([0,0,-90])
+    curved_wire(r=3,a=90);
+    
+    translate([length +7.1-36,0,11])
+    rotate([-90,180,90])
+    wire_twist(90, length-88);
+    
+    translate([88 +7.1 - 36,0,16])
+    rotate([90,180,0])
+    curved_wire(r=5,a=90);
+    
+    translate([88 +2.1 - 36,0,16])
+    rotate([0,0,180])
+    straight_wire(3);
+    
+    translate([83 +2.1 - 36,0,19])
+    rotate([90,0,0])
+    curved_wire(r=5,a=90);
+
+    translate([83 +2.1 - 36,0,24])
+    rotate([180,90,0])
+    straight_wire(18);
+
+    translate([83 +2.1 - 36 - 18,0,27])
+    rotate([90,180,0])
+    curved_wire(r=3,a=90);
+    
+}
+
 module fem_1(length=150) {
     translate([length,20,11])
     rotate([90,0,0])
@@ -102,6 +156,7 @@ module fem_1(length=150) {
     translate([length - 7.6,-0.6,11])
     rotate([90,0,0])
     24g_motor_with_horn(-45);
+    wires(length);
     
     fem_1_main(length);
     
@@ -120,7 +175,6 @@ module fem_1(length=150) {
     m3_bolt(30, 2.6);
     translate([length-16,-17.5,-3.4])
     m3_bolt(30, 2.6);
-    
 }
 
 module fem_1_main_with_supports() {
