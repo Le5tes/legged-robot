@@ -1,6 +1,7 @@
 use <../modules/barrel_joint.scad>
 use <../non-printable-components/servo.scad>
 use <../utils/support_grid.scad>
+use <../non-printable-components/bolts.scad>
 
 $fs=0.5;
 
@@ -107,6 +108,19 @@ module fem_1(length=150) {
     translate([0,0,21.5])
     rotate([180,0,0])
     fem_1_attachment();
+    
+    // hip joint attachment bolts
+    translate([35,7,12])
+    m3_bolt(12, nut=false);
+    translate([35,-7,12])
+    m3_bolt(12, nut=false);
+    
+    //knee joint bolts
+    translate([length-16,17.5,-3.4])
+    m3_bolt(27.4);
+    translate([length-16,-17.5,-3.4])
+    m3_bolt(27.4);
+    
 }
 
 module fem_1_main_with_supports() {

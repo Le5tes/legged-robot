@@ -8,6 +8,7 @@ use <../../non-printable-components/circular-bearing.scad>
 use <../../modules/barrel_joint.scad>
 use <../../modules/servo_connection_rod.scad>
 use <../../non-printable-components/m2-bolt-hole.scad>
+use <../../non-printable-components/bolts.scad>
 use <../../non-printable-components/pi-mount.scad>
 use <components/base_layer_1.scad>
 use <components/base_layer_2.scad>
@@ -24,6 +25,16 @@ module base() {
     // rotate([0,0,0])
     // color("green")
     // import("../../non-printable-components/raspberry_pi_3_b_plus.stl");
+
+    translate([45,0,-5.9])
+    m3_bolt(17);
+    translate([-45,0,-5.9])
+    m3_bolt(17);
+    translate([0,45,-5.9])
+    m3_bolt(17);
+    translate([0,-45,-5.9])
+    m3_bolt(17);
+
 }
 
 base();

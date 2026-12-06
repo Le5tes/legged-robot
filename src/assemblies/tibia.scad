@@ -1,5 +1,6 @@
 use <../modules/barrel_joint.scad>
 use <../utils/support_grid.scad>
+use <../non-printable-components/bolts.scad>
 
 $fs=0.5;
 
@@ -48,6 +49,13 @@ module tib_1_main(length=150, inverse = false) {
 module tib_1(){
     tib_1_main();
     tib_1_main(inverse=true);
+    
+    translate([25,24,0])
+    rotate([90,0,0])
+    m3_bolt(48);
+    translate([150 - 40,12,-4])
+    rotate([90,0,0])
+    m3_bolt(24);
 }
 
 module tib_1_1_with_supports() {
